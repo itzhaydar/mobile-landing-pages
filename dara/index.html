@@ -4,79 +4,247 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B0E2A">
 <title>Dara Duniya Telecom — Staff App</title>
 <style>
-:root{--bg:#F4F4FA;--card:#fff;--line:#E1E2EF;--tx:#0B0E2A;--mu:#5E6285;--ac:#2A2F9E;--gold:#FFC83D;--ink:#0B0E2A;--tint:#E1E3FB;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B0E22;--card:#151A44;--line:#262C66;--tx:#F2F3FB;--mu:#A3A8D6;--tint:#1B2178}}
-:root[data-theme="dark"]{--bg:#0B0E22;--card:#151A44;--line:#262C66;--tx:#F2F3FB;--mu:#A3A8D6;--tint:#1B2178}
+:root{--bg:#F4F4FA;--card:#fff;--line:#E1E2EF;--tx:#0B0E2A;--mu:#5E6285;--ac:#2A2F9E;--gold:#FFC83D;--ink:#0B0E2A;--tint:#E8E9FC;--ok:#1E8E5A;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A0D24;--card:#131842;--line:#262C66;--tx:#F2F3FB;--mu:#A3A8D6;--tint:#1B2178;--ok:#5BD79B}}
+:root[data-theme="dark"]{--bg:#0A0D24;--card:#131842;--line:#262C66;--tx:#F2F3FB;--mu:#A3A8D6;--tint:#1B2178;--ok:#5BD79B}
 *{box-sizing:border-box;margin:0}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{background:var(--bg);color:var(--tx);font-family:-apple-system,"Inter",system-ui,sans-serif;line-height:1.55}
-.hero{background:linear-gradient(165deg,#1B2178,#0B0E2A 70%);color:#F2F3FB;padding:48px 22px 56px;text-align:center}
-.logo{width:68px;height:68px;border-radius:20px;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-size:27px;font-weight:900;margin:0 auto 18px}
-.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.14);padding:5px 12px;border-radius:20px;color:#FFE08A}
-h1{font-size:34px;letter-spacing:-.03em;line-height:1.1;margin:14px 0 10px}
-.hero p{max-width:460px;margin:0 auto;color:#D3D6F5}
-.btn{display:inline-block;background:var(--gold);color:var(--ink);font-weight:800;font-size:16px;padding:16px 30px;border-radius:18px;text-decoration:none;margin-top:26px}
-.btn small{display:block;font-weight:600;font-size:11px;opacity:.75}
-.note{font-size:12px;color:#A9AEE0;margin-top:12px}
-main{max-width:620px;margin:0 auto;padding:30px 20px 50px}
-h2{font-size:20px;letter-spacing:-.02em;margin:34px 0 12px}
-.step{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:10px}
-.step i{flex:none;width:30px;height:30px;border-radius:10px;background:var(--ac);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px}
-.step b{display:block}.step span{color:var(--mu);font-size:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.f{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
-.f b{display:block;font-size:14px}.f span{color:var(--mu);font-size:13px}
-.warn{background:var(--tint);border:1.5px solid var(--ac);border-radius:18px;padding:14px 16px;margin-top:14px;font-size:14px}
-.warn b{color:var(--ac)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .warn b{color:var(--gold)}}
-footer{text-align:center;color:var(--mu);font-size:12px;padding:0 20px 40px}
-@media (max-width:460px){.grid{grid-template-columns:1fr}}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:-apple-system,"SF Pro Display","Inter",system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#F2F3FB;background:radial-gradient(900px 500px at 85% 10%,rgba(255,200,61,.22),transparent 60%),radial-gradient(700px 500px at 0% 100%,rgba(90,100,255,.35),transparent 60%),linear-gradient(165deg,#1E2590,#0B0E2A 70%);padding-top:env(safe-area-inset-top,0px)}
+.hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(#000,transparent 85%);pointer-events:none}
+nav{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.02em}
+.mark{width:38px;height:38px;border-radius:12px;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-weight:900;font-size:15px}
+.lock{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:20px;color:#FFE08A}
+.hgrid{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:34px 0 80px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;background:rgba(255,255,255,.12);padding:6px 13px;border-radius:20px;color:#E9EAFB}
+.pill i{width:8px;height:8px;border-radius:50%;background:#5BD79B;box-shadow:0 0 0 4px rgba(91,215,155,.25)}
+h1{font-size:clamp(36px,6vw,58px);line-height:1.02;letter-spacing:-.04em;margin:18px 0 16px}
+h1 em{font-style:normal;color:var(--gold)}
+.lead{font-size:17px;color:#CDD0F3;max-width:470px}
+.btn{display:inline-flex;align-items:center;gap:14px;background:var(--gold);color:var(--ink);font-weight:800;font-size:17px;padding:16px 26px;border-radius:20px;text-decoration:none;margin-top:28px;box-shadow:0 14px 34px -10px rgba(255,200,61,.65);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.98)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn small{display:block;font-weight:600;font-size:11.5px;opacity:.75;margin-top:1px}
+.hnote{font-size:12.5px;color:#A9AEE0;margin-top:14px}
+
+/* phone */
+.ph{justify-self:center;position:relative;width:250px;height:510px;border-radius:40px;background:#07091c;padding:8px;box-shadow:0 40px 70px -20px rgba(0,0,0,.65),inset 0 0 0 2px #2a2f6a;transform:rotate(3deg);animation:float 6s ease-in-out infinite}
+.ph .s{height:100%;border-radius:33px;background:#F8F8FC;color:#0B0E2A;padding:14px 15px;font-size:11px;overflow:hidden;position:relative}
+.ph .s .n{position:absolute;top:8px;left:50%;width:66px;height:19px;border-radius:12px;background:#000;transform:translateX(-50%)}
+.ph .d{color:#6B6F8C;font-size:10px;margin-top:26px}
+.ph .tt{font-size:20px;font-weight:800;letter-spacing:-.03em}
+.ph .c{background:#fff;border:1px solid #E1E2EF;border-radius:14px;padding:9px 11px;margin-top:8px}
+.ph .c.h{background:#E1E3FB;border-color:#2A2F9E}
+.ph .r{display:flex;justify-content:space-between;margin-top:5px}
+.ph .g{color:#1E8E5A;font-size:19px;font-weight:800;letter-spacing:-.03em}
+.ph .b{margin-top:12px;background:#2A2F9E;color:#fff;text-align:center;font-weight:700;padding:11px;border-radius:14px;font-size:12px}
+.chip{position:absolute;background:var(--gold);color:var(--ink);font-weight:800;font-size:12px;padding:9px 13px;border-radius:14px;box-shadow:0 14px 30px -10px rgba(0,0,0,.5)}
+.chip.a{left:-34px;top:120px;transform:rotate(-5deg)}.chip.b{right:-30px;bottom:110px;background:#fff;transform:rotate(4deg)}
+@keyframes float{50%{transform:rotate(3deg) translateY(-10px)}}
+
+/* strip */
+.strip{background:var(--card);border-bottom:1px solid var(--line)}
+.strip .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;padding-top:16px;padding-bottom:16px;font-size:13.5px;font-weight:700;color:var(--mu)}
+.strip b{color:var(--ac)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .strip b{color:var(--gold)}}
+
+section{padding:64px 0 0}
+.eb{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ac)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .eb{color:var(--gold)}}
+h2{font-size:clamp(26px,4vw,36px);letter-spacing:-.035em;line-height:1.1;margin:8px 0 12px}
+.sub{color:var(--mu);max-width:520px}
+
+/* features */
+.fg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 18px}
+.f .ic{width:42px;height:42px;border-radius:13px;background:var(--tint);color:var(--ac);display:grid;place-items:center;font-weight:900;font-size:19px;margin-bottom:14px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .f .ic{color:var(--gold)}}
+.f b{display:block;font-size:15px;letter-spacing:-.01em}.f span{display:block;color:var(--mu);font-size:13.5px;margin-top:5px}
+
+/* prices */
+.price{margin-top:64px;background:linear-gradient(160deg,#1B2178,#0B0E2A);color:#F2F3FB;border-radius:30px;padding:36px 28px}
+.price h2{color:#fff}.price .eb{color:var(--gold)}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+.pc{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:16px}
+.pc span{font-size:12.5px;color:#B8BCE8;font-weight:600}.pc b{display:block;font-size:26px;letter-spacing:-.04em;margin-top:2px}
+.pc.pos{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.pc.pos b{font-size:17px;letter-spacing:-.02em;margin:0}
+
+/* steps */
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px;counter-reset:s}
+.st{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 18px}
+.st::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--ac);color:#fff;font-weight:800;margin-bottom:14px}
+.st b{display:block;font-size:15px}.st span{display:block;color:var(--mu);font-size:13.5px;margin-top:5px}
+.safe{display:flex;gap:14px;align-items:flex-start;margin-top:16px;background:var(--tint);border:1.5px solid var(--ac);border-radius:20px;padding:16px 18px;font-size:14px}
+.safe svg{flex:none;width:24px;height:24px;color:var(--ac)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .safe svg{color:var(--gold)}}
+
+/* weekly */
+.wk{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;margin-top:64px;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:34px 28px}
+.nt{background:linear-gradient(160deg,#1B2178,#0B0E2A);border-radius:24px;padding:22px 18px;color:#F2F3FB}
+.nt .tm{text-align:center;font-size:44px;font-weight:300;letter-spacing:-.04em;line-height:1}.nt .dt{text-align:center;font-size:12px;color:#B8BCE8;margin:4px 0 16px}
+.nt .bx{background:rgba(255,255,255,.14);border-radius:16px;padding:11px 12px}
+.nt .bx .h{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:700;color:#D9DBF7}
+.nt .bx .h i{width:18px;height:18px;border-radius:5px;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-style:normal;font-size:8px;font-weight:900}.nt .bx .h em{margin-left:auto;font-style:normal;font-weight:500}
+.nt .bx b{display:block;font-size:13px;margin-top:6px}.nt .bx p{font-size:12px;color:#E6E7FA;margin-top:2px}
+
+/* faq */
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:10px}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--ac);font-size:20px;line-height:1;font-weight:700}
+details[open] summary::after{content:"−"}
+details p{color:var(--mu);font-size:14px;margin-top:10px}
+
+/* final */
+.cta{margin:64px 0 0;text-align:center;background:linear-gradient(160deg,#1E2590,#0B0E2A);color:#F2F3FB;border-radius:30px;padding:44px 22px}
+.cta h2{color:#fff;margin:0 0 6px}.cta p{color:#CDD0F3}
+footer{text-align:center;color:var(--mu);font-size:12.5px;padding:34px 20px 110px}
+
+/* sticky bar */
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;display:none;align-items:center;justify-content:space-between;gap:12px;background:#0B0E2A;color:#fff;border:1px solid #2a2f6a;border-radius:20px;padding:10px 10px 10px 16px;box-shadow:0 18px 40px -12px rgba(0,0,0,.6);transform:translateY(140%);transition:transform .3s}
+.bar.on{transform:none}.bar b{font-size:14px;display:block}.bar span{font-size:11.5px;color:#A9AEE0}
+.bar a{background:var(--gold);color:var(--ink);font-weight:800;font-size:14px;padding:12px 18px;border-radius:14px;text-decoration:none;white-space:nowrap}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.ph{animation:none}.rv{opacity:1;transform:none;transition:none}.bar{transition:none}}
+
+@media (max-width:860px){
+ .hgrid{grid-template-columns:1fr;text-align:center;padding-bottom:60px}.lead{margin:0 auto}.hgrid .btn{margin-left:auto;margin-right:auto}
+ .ph{margin-top:30px}.chip.a{left:-14px}.chip.b{right:-14px}
+ .fg,.sg{grid-template-columns:1fr 1fr}.pg{grid-template-columns:1fr 1fr}
+ .wk{grid-template-columns:1fr}.bar{display:flex}
+}
+@media (max-width:480px){.fg,.sg{grid-template-columns:1fr}.price{padding:28px 18px}.wk{padding:26px 18px}}
 </style>
 </head>
 <body>
-<section class="hero">
-  <div class="logo">DD</div>
-  <span class="tag">Staff only · Early access</span>
-  <h1>Dara Duniya Telecom<br>Staff App</h1>
-  <p>Record SIM sales, registrations, swaps, POS transactions and expenses right from your phone. The shop’s daily and weekly reports build themselves.</p>
-  <a class="btn" id="dl" href="dara.apk" onclick="return dlClick(event)">Download for Android<small>APK file · early access version</small></a>
-  <p class="note">Not on the Play Store yet. Install it with the steps below.</p>
-</section>
 
-<main>
-  <h2>Install in 4 steps</h2>
-  <div class="step"><i>1</i><div><b>Download the file</b><span>Tap the button above. Your phone may say “this type of file can harm your device”. Choose Download anyway, it is our own app.</span></div></div>
-  <div class="step"><i>2</i><div><b>Open the downloaded file</b><span>Open it from your notification bar or from the Downloads folder.</span></div></div>
-  <div class="step"><i>3</i><div><b>Allow the install</b><span>If asked, turn on “Allow from this source” for your browser or file app, then go back and tap Install.</span></div></div>
-  <div class="step"><i>4</i><div><b>Log in</b><span>Open Dara Duniya Telecom and sign in with the username and password the owner gave you.</span></div></div>
-
-  <div class="warn"><b>Only download from this page.</b> Do not install the app from a link sent by anyone else. If the owner updates the app, this page will have the new file.</div>
-
-  <h2>What you can do</h2>
-  <div class="grid">
-    <div class="f"><b>Record sales</b><span>Airtel and MTN SIMs at ₦600, SIM registration ₦1,500, SIM swap ₦2,000. Tap the quantity and save.</span></div>
-    <div class="f"><b>POS transactions</b><span>Withdrew or Transfer, then the amount and the charge.</span></div>
-    <div class="f"><b>Record expenses</b><span>Food ₦500 and Machine ₦300 in one tap, or type something else.</span></div>
-    <div class="f"><b>See today</b><span>Income, expenses and what is left, any time.</span></div>
+<header class="hero">
+ <div class="wrap">
+  <nav><div class="brand"><div class="mark">DD</div>Dara Duniya Telecom</div><div class="lock">Staff only</div></nav>
+  <div class="hgrid">
+   <div>
+    <span class="pill"><i></i>Early access · Android</span>
+    <h1>Every sale. Every expense. <em>Every naira.</em></h1>
+    <p class="lead">The Dara Duniya staff app. Record SIM sales, registration, swaps, POS and expenses in a few taps, and the daily and weekly reports build themselves.</p>
+    <a class="btn" id="dl" href="dara.apk" download="DaraDuniya.apk">
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+     <span>Download for Android<small>APK file · free for staff</small></span>
+    </a>
+    <p class="hnote">Not on the Play Store yet. Follow the 4 steps below to install.</p>
+   </div>
+   <div class="ph" aria-hidden="true">
+    <div class="chip a">+ 2 × Airtel SIM · ₦1,200</div>
+    <div class="s"><div class="n"></div>
+     <div class="d">Thu, 3 Dec · Admin 1</div><div class="tt">Today</div>
+     <div class="c h"><div class="r" style="margin:0"><span style="color:#6B6F8C">Net for today</span><span class="g">₦23,400</span></div></div>
+     <div class="c"><div class="r" style="margin:0"><span>Airtel SIM · 6</span><b>₦3,600</b></div><div class="r"><span>MTN SIM · 5</span><b>₦3,000</b></div><div class="r"><span>Registration · 4</span><b>₦6,000</b></div><div class="r"><span>SIM Swap · 3</span><b>₦6,000</b></div><div class="r"><span>POS charges · 14</span><b>₦5,800</b></div></div>
+     <div class="c"><div class="r" style="margin:0"><span>Food</span><b>₦500</b></div><div class="r"><span>Machine</span><b>₦300</b></div></div>
+     <div class="b">Record a sale</div>
+    </div>
+    <div class="chip b" style="color:#0B0E2A">Withdrew ₦20,000 · charge ₦300</div>
+   </div>
   </div>
+ </div>
+</header>
 
-  <h2>Weekly report</h2>
-  <div class="f"><b>Every Sunday at 6PM</b><span>The week’s report is ready and you get a notification. Make sure notifications are allowed for the app.</span></div>
+<div class="strip"><div class="wrap"><span><b>4 taps</b> to record a sale</span><span><b>Sunday 6PM</b> weekly report</span><span><b>1 login</b> per staff member</span><span><b>Private</b> to Dara Duniya staff</span></div></div>
 
-  <h2>Need help?</h2>
-  <div class="f"><span>Forgot your password or something is not working? Tell the owner, who can reset staff accounts.</span></div>
+<main class="wrap">
+
+ <section class="rv">
+  <div class="eb">What it does</div>
+  <h2>Built for how the shop actually works</h2>
+  <p class="sub">No notebooks and no end-of-day arithmetic. Tap, save, done.</p>
+  <div class="fg">
+   <div class="f"><div class="ic">₦</div><b>Record sales</b><span>Airtel and MTN SIMs, SIM registration and SIM swap. Tap the quantity and the total works itself out.</span></div>
+   <div class="f"><div class="ic">⇄</div><b>POS transactions</b><span>Pick Withdrew or Transfer, then type the amount and the charge. Any amount works.</span></div>
+   <div class="f"><div class="ic">−</div><b>Record expenses</b><span>Food and Machine in one tap. Anything else gets a short note and an amount.</span></div>
+   <div class="f"><div class="ic">▤</div><b>Daily report</b><span>See income, expenses and what is left at any moment, not just at closing time.</span></div>
+  </div>
+ </section>
+
+ <div class="price rv">
+  <div class="eb">Fixed prices</div>
+  <h2>Prices are already in the app</h2>
+  <p class="sub" style="color:#B8BCE8">Staff never type a price for SIMs, registration or swap. Just the quantity.</p>
+  <div class="pg">
+   <div class="pc"><span>Airtel SIM</span><b>₦600</b></div>
+   <div class="pc"><span>MTN SIM</span><b>₦600</b></div>
+   <div class="pc"><span>SIM Registration</span><b>₦1,500</b></div>
+   <div class="pc"><span>SIM Swap</span><b>₦2,000</b></div>
+   <div class="pc pos"><span>POS withdraw or transfer</span><b>Any amount · you set the charge</b></div>
+  </div>
+ </div>
+
+ <section class="rv" id="install">
+  <div class="eb">Install</div>
+  <h2>Up and running in about a minute</h2>
+  <p class="sub">The app is not on the Play Store yet, so your phone will ask a couple of extra questions. That is normal.</p>
+  <div class="sg">
+   <div class="st"><b>Download</b><span>Tap Download for Android. If your phone warns about this type of file, choose Download anyway.</span></div>
+   <div class="st"><b>Open the file</b><span>Open it from the notification bar or from your Downloads folder.</span></div>
+   <div class="st"><b>Allow install</b><span>If asked, turn on Allow from this source for your browser, go back, then tap Install.</span></div>
+   <div class="st"><b>Log in</b><span>Open the app and sign in with the username and password the owner gave you.</span></div>
+  </div>
+  <div class="safe">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+   <div><b>Only download from this page.</b> Never install the app from a link sent by anyone else. When the owner updates the app, the new file will be right here.</div>
+  </div>
+ </section>
+
+ <div class="wk rv">
+  <div>
+   <div class="eb">Weekly report</div>
+   <h2>Every Sunday at 6PM, the week is done for you</h2>
+   <p class="sub">The report builds itself and everyone gets a notification. Keep notifications turned on for the app so you never miss it.</p>
+  </div>
+  <div class="nt" aria-hidden="true">
+   <div class="tm">6:00</div><div class="dt">Sunday, 6 December</div>
+   <div class="bx"><div class="h"><i>DD</i>DARA DUNIYA TELECOM<em>now</em></div><b>Your weekly report is ready</b><p>30 Nov – 6 Dec: ₦147,900 in, ₦6,800 out. Net ₦141,100.</p></div>
+  </div>
+ </div>
+
+ <section class="rv">
+  <div class="eb">Help</div>
+  <h2>Quick answers</h2>
+  <details><summary>My phone says the file may be harmful</summary><p>That message shows for any app that is not from the Play Store. This is our own app, so choose Download anyway. Only ever download it from this page.</p></details>
+  <details><summary>It will not install</summary><p>Go to your phone settings and allow installs from your browser or file app, then open the downloaded file again. If it still fails, check that you have free storage, then tell the owner.</p></details>
+  <details><summary>I forgot my password</summary><p>Tell the owner. The owner can reset any staff password from the Team screen.</p></details>
+  <details><summary>Is there an iPhone version?</summary><p>Not yet. For now the app is for Android phones only.</p></details>
+ </section>
+
+ <div class="cta rv">
+  <h2>Ready to start?</h2>
+  <p>Download the app and log in with your staff details.</p>
+  <a class="btn" href="dara.apk" download="DaraDuniya.apk">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+   <span>Download for Android<small>APK file · free for staff</small></span>
+  </a>
+ </div>
 </main>
-<footer>Dara Duniya Telecom · Internal staff use only</footer>
+
+<footer>Dara Duniya Telecom · Internal use by authorised staff only</footer>
+
+<div class="bar" id="bar"><div><b>Dara Duniya Staff App</b><span>Android · APK</span></div><a href="dara.apk" download="DaraDuniya.apk">Download</a></div>
 
 <script>
-// Owner: replace this with the real APK link (Google Drive, GitHub release, etc.)
-var APK_URL = "";
-function dlClick(e){
-  if(!APK_URL){ e.preventDefault(); alert("The download link is not ready yet. Please ask the owner."); return false; }
-  e.currentTarget.href = APK_URL; return true;
-}
+(function(){
+  var bar=document.getElementById('bar'),dl=document.getElementById('dl');
+  try{
+    new IntersectionObserver(function(e){bar.classList.toggle('on',!e[0].isIntersecting)}).observe(dl);
+    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+    document.querySelectorAll('.rv').forEach(function(n){io.observe(n)});
+  }catch(e){document.querySelectorAll('.rv').forEach(function(n){n.classList.add('in')});bar.classList.add('on')}
+})();
 </script>
 </body>
 </html>
